@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  
+  --color-bg: #0a0a0a;
+  --color-surface: #111111;
+  --color-border: #222222;
+  --color-text: #d4d4d4;
+  --color-muted: #555555;
+  --color-green: #4ade80;
+  --color-cyan: #22d3ee;
+  --color-red: #f87171;
+  --color-yellow: #fbbf24;
+  --color-white: #e8e8e8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  background: #0a0a0a;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  color: #d4d4d4;
+  overflow: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #111;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 2px;
+}
+
+/* Scanline overlay */
+.scanlines::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Blinking cursor */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Typing animation */
+@keyframes typing-appear {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.type-in {
+  animation: typing-appear 0.15s ease forwards;
+}
+
+/* Terminal glow effect */
+.terminal-glow {
+  text-shadow: 0 0 8px rgba(74, 222, 128, 0.4);
+}
+
+/* CRT vignette */
+.crt-vignette {
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+}
+
+/* Selection */
+::selection {
+  background: rgba(74, 222, 128, 0.25);
+  color: #4ade80;
+}
+
+/* Focus outline */
+input:focus {
+  outline: none;
+}
+
+/* ASCII art */
+.ascii-art {
+  font-size: 0.65rem;
+  line-height: 1.1;
+  color: #4ade80;
+  white-space: pre;
+}
+
+@media (max-width: 640px) {
+  .ascii-art {
+    font-size: 0.45rem;
+  }
+}
